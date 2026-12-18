@@ -41,6 +41,7 @@ h1, h2, h3, .site-title, .tagline { font-family: Verdana, Arial, Helvetica, sans
 
 .page-content {
   max-width: 802px;
+  overflow-wrap: anywhere;
   margin: 0 auto;
   padding: 20px;
   border: 1px solid;
