@@ -1,0 +1,9 @@
+<section class="bio">
+  {{ with partial "resource.html" (dict "page" .Page "src" (.Get "image")) -}}
+  <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Get "name" }}">
+  {{- end }}
+  <div>
+    <h2>{{ .Get "name" }}</h2>
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</section>

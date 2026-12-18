@@ -1,0 +1,40 @@
+baseURL = "https://www.taillefer.org/"
+locale = "en-us"
+title = "Taillefer Family"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  tagline = "Ella, Alex, Cathy, and Martin's place"
+  description = "Web site for Alex Taillefer, Ella Taillefer, Cathy Godfrey, and Martin Taillefer"
+  mailDomain = "taillefer.org"
+
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+[[menus.main]]
+  name = "About Us"
+  pageRef = "/about-us"
+  weight = 20
+[[menus.main]]
+  name = "Contacts"
+  pageRef = "/contacts"
+  weight = 30
+[[menus.main]]
+  name = "Ella's Corner"
+  pageRef = "/ella"
+  weight = 40
+[[menus.main]]
+  name = "More Stuff"
+  pageRef = "/more-stuff"
+  weight = 50
+
+# Publish only the images and files that pages actually use, so full-size
+# originals stay out of the built site when a page shows a resized copy.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+
+[markup.goldmark.renderer]
+  unsafe = true

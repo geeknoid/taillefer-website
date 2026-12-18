@@ -1,0 +1,4 @@
+{{- /* Returns the page resource named .src, or fails the build. */ -}}
+{{- $r := .page.Resources.Get .src -}}
+{{- if not $r }}{{ errorf "%s: no resource named %q" .page.Path .src }}{{ end -}}
+{{- return $r -}}

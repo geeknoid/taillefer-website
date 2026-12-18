@@ -1,0 +1,9 @@
+{{- /* Shows an image at the given width, resized to at most 2x for sharp screens. */ -}}
+{{- $w := int (.Get "width") -}}
+{{- $alt := .Get "alt" -}}
+{{- with partial "resource.html" (dict "page" .Page "src" (.Get "src")) -}}
+  {{- $h := math.Round (div (mul (float $w) .Height) .Width) -}}
+  {{- $img := . -}}
+  {{- if gt .Width (mul 2 $w) }}{{ $img = .Resize (printf "%dx q85" (mul 2 $w)) }}{{ end -}}
+<img src="{{ $img.RelPermalink }}" width="{{ $w }}" height="{{ $h }}" alt="{{ $alt }}"{{ with $.Get "title" }} title="{{ . }}"{{ end }}>
+{{- end -}}

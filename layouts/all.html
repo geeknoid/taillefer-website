@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- with .Parent }}{{ if not .IsHome }}
+<p class="back"><a href="{{ .RelPermalink }}">Back to {{ .Title }}</a></p>
+{{- end }}{{ end }}
+{{ end }}

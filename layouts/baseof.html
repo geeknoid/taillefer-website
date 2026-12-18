@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }} - {{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }}</title>
+  <meta name="description" content="{{ or .Description site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+</head>
+<body>
+  <header class="masthead">
+    <p class="site-title">{{ site.Title }}</p>
+    <p class="tagline">{{ site.Params.tagline }}</p>
+  </header>
+  <nav class="top-nav" aria-label="Main">
+    <ul>
+      {{- $page := . }}
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ else if $page.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  <main class="page-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>

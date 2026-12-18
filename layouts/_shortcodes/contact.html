@@ -1,0 +1,7 @@
+{{- $name := .Get "name" -}}
+<div class="contact">
+  {{ with partial "resource.html" (dict "page" .Page "src" (.Get "image")) -}}
+  <img src="{{ .RelPermalink }}" width="100" height="{{ math.Round (div (mul 100.0 .Height) .Width) }}" alt="{{ $name }}">
+  {{- end }}
+  <p>{{ .Inner | .Page.RenderString }}</p>
+</div>
