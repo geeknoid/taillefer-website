@@ -1,5 +1,5 @@
 <section class="tictactoe" aria-label="Tic-tac-toe">
-  <p class="status" role="status">Your move.</p>
+  <p class="status visually-hidden" role="status"></p>
   <div class="board">
     {{- range $i := seq 0 8 }}
     <button type="button" class="cell" aria-label="Row {{ add 1 (div $i 3) }}, column {{ add 1 (mod $i 3) }}, empty"></button>
@@ -7,8 +7,8 @@
   </div>
   <fieldset class="sides">
     <legend>Play as</legend>
-    <label class="o"><input type="radio" name="side" value="o"><span>{{ partial "mark.html" "o" }} Cathy</span></label>
-    <label class="x"><input type="radio" name="side" value="x" checked><span>{{ partial "mark.html" "x" }} Martin</span></label>
+    <label class="o"><input type="radio" name="side" autocomplete="off" value="o"><span>{{ partial "mark.html" "o" }} Cathy</span></label>
+    <label class="x"><input type="radio" name="side" autocomplete="off" value="x" checked><span>{{ partial "mark.html" "x" }} Martin</span></label>
   </fieldset>
   <button type="button" class="action again">Start over</button>
   <template data-mark="x">{{ partial "mark.html" "x" }}</template>

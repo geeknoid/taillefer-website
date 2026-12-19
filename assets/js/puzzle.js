@@ -101,8 +101,10 @@
     const tray = root.querySelector(".tray");
     const status = root.querySelector(".status");
     const peek = root.querySelector(".peek");
+    const shuffler = root.querySelector(".shuffle");
     let moves = 0;
     let solved = false;
+    let solvedAt = 0;
 
     const tiles = IDS.map((id) => {
       const tile = document.createElement("button");
@@ -116,7 +118,6 @@
         tile.tabIndex = -1;
         tile.setAttribute("aria-hidden", "true");
       }
-      tile.addEventListener("click", () => play(game.slots.indexOf(id)));
       tray.append(tile);
       return tile;
     });
@@ -142,13 +143,22 @@
         if ("picked" in game) tile.setAttribute("aria-pressed", position === game.picked);
       });
       root.classList.toggle("solved", solved);
+      shuffler.textContent = solved ? "Play again" : "Shuffle";
     }
 
+    // Every click does something: it puts away the picture, starts a new round
+    // once the puzzle is solved, or plays a tile.
     function play(position) {
-      if (solved) return;
+      if (root.classList.contains("peeking")) return showPicture(false);
+      if (solved) {
+        // Ignore the tail end of a burst of clicks that solved the puzzle.
+        if (performance.now() - solvedAt > 1000) shuffle();
+        return;
+      }
       if (game.play(position)) {
         moves += 1;
         solved = game.solved();
+        solvedAt = performance.now();
       }
       status.textContent = describe();
       render();
@@ -176,6 +186,21 @@
       peek.textContent = on ? "Hide picture" : "Show picture";
     }
 
+    // The tray handles clicks, by where they land: a click that starts on one tile
+    // and ends on another, as when tiles are still moving, never reaches a tile.
+    tray.addEventListener("click", (event) => {
+      if (event.detail === 0) { // from the keyboard
+        const id = tiles.indexOf(event.target);
+        if (id >= 0) play(game.slots.indexOf(id));
+        return;
+      }
+      const box = tray.getBoundingClientRect();
+      const cell = (offset, size) => Math.min(N - 1, Math.max(0, Math.floor((offset / size) * N)));
+      const row = cell(event.clientY - box.top - tray.clientTop, tray.clientHeight);
+      const column = cell(event.clientX - box.left - tray.clientLeft, tray.clientWidth);
+      play(row * N + column);
+    });
+
     // Arrow keys push a tile into the gap, or move between tiles if there is none.
     tray.addEventListener("keydown", (event) => {
       const [down, right] = {
@@ -194,7 +219,7 @@
       if (sliding) play(position);
       else tiles[game.slots[position]].focus();
     });
-    root.querySelector(".shuffle").addEventListener("click", shuffle);
+    shuffler.addEventListener("click", shuffle);
     peek.addEventListener("click", () => showPicture(!root.classList.contains("peeking")));
     shuffle();
   }
