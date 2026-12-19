@@ -3,28 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }} - {{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }}</title>
-  <meta name="description" content="{{ or .Description site.Params.description }}">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- /* Two crops pick out Pixie's head: Hugo can only crop from an edge or corner. */}}
+  {{- with ((resources.Get "images/pixie.jpg").Crop "1640x1566 TopLeft").Crop "1525x1525 BottomRight" }}
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ (.Resize "64x png").RelPermalink }}">
+  <link rel="apple-touch-icon" href="{{ (.Resize "180x png").RelPermalink }}">
+  {{- end }}
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
+  {{- block "scripts" . }}{{ end }}
 </head>
 <body>
-  <header class="masthead">
-    <p class="site-title">{{ site.Title }}</p>
-    <p class="tagline">{{ site.Params.tagline }}</p>
-  </header>
-  <nav class="top-nav" aria-label="Main">
-    <ul>
-      {{- $page := . }}
-      {{- range site.Menus.main }}
-      <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ else if $page.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
-      {{- end }}
-    </ul>
-  </nav>
-  <main class="page-content">
-    {{ block "main" . }}{{ end }}
-  </main>
+  {{ block "main" . }}{{ end }}
 </body>
 </html>

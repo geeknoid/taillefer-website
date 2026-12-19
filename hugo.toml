@@ -1,40 +1,42 @@
-baseURL = "https://www.taillefer.org/"
+baseURL = "https://taillefer.org/"
 locale = "en-us"
-title = "Taillefer Family"
-disableKinds = ["taxonomy", "term", "rss"]
+title = "Cathy & Martin"
+disableKinds = ["taxonomy", "term", "rss", "section"]
 enableRobotsTXT = true
 
 [params]
-  tagline = "Ella, Alex, Cathy, and Martin's place"
-  description = "Web site for Alex Taillefer, Ella Taillefer, Cathy Godfrey, and Martin Taillefer"
-  mailDomain = "taillefer.org"
+  description = "The home page of Cathy Godfrey and Martin Taillefer, with a few small games."
 
-[[menus.main]]
-  name = "Home"
-  pageRef = "/"
-  weight = 10
-[[menus.main]]
-  name = "About Us"
-  pageRef = "/about-us"
-  weight = 20
-[[menus.main]]
-  name = "Contacts"
-  pageRef = "/contacts"
-  weight = 30
-[[menus.main]]
-  name = "Ella's Corner"
-  pageRef = "/ella"
-  weight = 40
-[[menus.main]]
-  name = "More Stuff"
-  pageRef = "/more-stuff"
-  weight = 50
+# Portraits are assets/images/<id>.jpg. Links left empty are not shown.
+[[params.people]]
+  id = "cathy"
+  name = "Cathy Godfrey"
+  mark = "o"
+  linkedin = ""
+[[params.people]]
+  id = "martin"
+  name = "Martin Taillefer"
+  mark = "x"
+  linkedin = ""
+  patents = "https://patents.google.com/?inventor=%22Martin+Taillefer%22&country=US&status=GRANT&sort=new"
 
-# Publish only the images and files that pages actually use, so full-size
-# originals stay out of the built site when a page shows a resized copy.
-[[cascade]]
-  [cascade.build]
-    publishResources = false
-
-[markup.goldmark.renderer]
-  unsafe = true
+# game is slide, swap or turn.
+# crop is a Hugo image spec: https://gohugo.io/methods/resource/crop/
+[[params.dogs]]
+  name = "Kep"
+  game = "swap"
+  about = "Our lab/chow mix born in 1998"
+  image = "images/kep.jpg"
+  crop = "2392x2392 Center"
+[[params.dogs]]
+  name = "Pixie"
+  game = "slide"
+  about = "Our labradoodle born in 2013"
+  image = "images/pixie.jpg"
+  crop = "1713x1713 Top"
+[[params.dogs]]
+  name = "Zuki"
+  game = "turn"
+  about = "Our German shepherd/akita mix born in 2021"
+  image = "images/zuki.jpg"
+  crop = "2268x2268 Center"

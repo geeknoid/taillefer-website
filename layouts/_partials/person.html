@@ -1,0 +1,18 @@
+<section class="person {{ .mark }}" id="{{ .id }}">
+  <div class="portrait">
+    {{- $img := (resources.Get (printf "images/%s.jpg" .id)).Fill "640x640 q85" }}
+    <img src="{{ $img.RelPermalink }}" width="640" height="640" alt="{{ .name }}">
+    <span class="badge">{{ partial "mark.html" .mark }}</span>
+  </div>
+  <h2>{{ .name }}</h2>
+  {{- if or .linkedin .patents }}
+  <p class="links">
+    {{- with .linkedin }}
+    <a href="{{ . }}" rel="me noopener">LinkedIn<span class="visually-hidden"> profile of {{ $.name }}</span></a>
+    {{- end }}
+    {{- with .patents }}
+    <a href="{{ . }}" rel="noopener">A few good ideas...<span class="visually-hidden"> (patents by {{ $.name }})</span></a>
+    {{- end }}
+  </p>
+  {{- end }}
+</section>

@@ -1,4 +1,26 @@
+{{ define "scripts" }}
+  {{- range slice "js/tictactoe.js" "js/puzzle.js" }}
+  {{- with resources.Get . | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
+{{ end }}
+
 {{ define "main" }}
-<h1 class="visually-hidden">{{ site.Title }}</h1>
-{{ .Content }}
+<header class="masthead">
+  <h1><span class="o">Cathy</span> &amp; <span class="x">Martin</span></h1>
+</header>
+<main>
+  <div class="match">
+    {{- range site.Params.people }}
+    {{ partial "person.html" . }}
+    {{- end }}
+    {{ partial "tictactoe.html" . }}
+  </div>
+  <section class="puzzles" aria-label="Dog puzzles">
+    {{- range site.Params.dogs }}
+    {{ partial "puzzle.html" . }}
+    {{- end }}
+  </section>
+</main>
 {{ end }}

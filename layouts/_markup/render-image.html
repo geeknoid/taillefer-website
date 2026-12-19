@@ -1,4 +1,0 @@
-{{- $src := .Destination -}}
-{{- with partial "resource.html" (dict "page" .PageInner "src" (strings.TrimPrefix "./" $src)) -}}
-<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.PlainText }}" loading="lazy">
-{{- end -}}

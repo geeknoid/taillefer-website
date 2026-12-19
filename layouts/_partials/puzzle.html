@@ -1,0 +1,18 @@
+{{- $hints := dict
+  "slide" "slide the tiles into place"
+  "swap" "pick two tiles to swap them"
+  "turn" "click a tile to turn it" }}
+{{- $hint := index $hints .game }}
+{{- if not $hint }}{{ errorf "%s: unknown game %q" .name .game }}{{ end }}
+{{- $img := ((resources.Get .image).Crop .crop) }}
+{{- if gt $img.Width 900 }}{{ $img = $img.Resize "900x q85" }}{{ end -}}
+<section class="puzzle" data-game="{{ .game }}" data-image="{{ $img.RelPermalink }}">
+  <h2>{{ .name }}</h2>
+  <p class="about">{{ .about }}</p>
+  <div class="tray" role="group" aria-label="Picture puzzle of {{ .name }}: {{ $hint }}"></div>
+  <div class="controls">
+    <button type="button" class="action shuffle">Shuffle</button>
+    <button type="button" class="action peek">Show picture</button>
+  </div>
+  <p class="status" role="status"></p>
+</section>
